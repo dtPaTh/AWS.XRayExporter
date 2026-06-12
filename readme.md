@@ -11,7 +11,19 @@ It enables an observability solution to analyze the trace telemetry directly cap
 ![Dynatrace](images/dynatrace.png)
 
 ### Trace correlation 
-As AWS X-Ray uses its proprietary trace context, a transaction which passes multiple tracing systems such as X-Ray and OpenTelemetry (using W3C-TraceContext), will generate separated traces. To follow such a transaction you need to correlate the traces by capturing the trace context from the incoming different tracing system. This concept is also called *span linking*. 
+As AWS X-Ray uses its proprietary trace context. A transaction which passes multiple tracing systems such as X-Ray and OpenTelemetry (using W3C-TraceContext) or other tracing systems, will generate separated traces. To follow such a transaction you need to correlate the traces by capturing the trace context from the incoming different tracing system. This concept is also called *[span linking](https://opentelemetry.io/docs/concepts/signals/traces/#span-links)*. 
+
+#### Span-Linking with Dynatrace
+Dynatrace OneAgent automatically captures the X-Ray trace-context within AWS Lambda invocations and stores them as a span-attribute (```aws.xray.trace_id```). To make this an actual span-link attribute, you can set-up a [OpenPipeline Span Processor]() with the following 
+
+Matching condition
+```
+isNotNull(aws.xray.trace_id) AND isNull(aws.xray.segment_id)
+```
+and DQL processor definition
+```
+fieldsAdd span.links = array(record(trace.id=replacestring(substring(aws.xray.trace_id,from:7, to:indexOf(aws.xray.trace_id,";")),"-",""), span.id=substring(aws.xray.trace_id,from:indexOf(aws.xray.trace_id,";") + 8, to:indexOf(aws.xray.trace_id,";", from: indexOf(aws.xray.trace_id,";")+1))))
+```
 
 ### Logs in context of traces
 AWS services with X-Ray enabled include X-Ray trace IDs in their log events. You can either look up the logs by the origin AWS X-Ray trace context, which is included as span attributes (```aws.xray.trace.id``` and ```aws.xray.segment.id```) or you can transform the X-Ray trace context in log events into the W3C trace context as used by the the conversion in XRay22OTLP. 
