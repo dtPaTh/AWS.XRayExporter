@@ -1,4 +1,9 @@
 # Changelog
+## 2.1.1
+### Changes
+- Updated OTLP proto definitions to latest upstream spec (`scope_spans` / `InstrumentationScope`)
+- Bumped `OpenTelemetry.Exporter.OpenTelemetryProtocol` 1.14.0 → 1.16.0 (resolves security advisories)
+
 ## 2.1.0
 ### Changes
 - Deploy workload and datase into same namespace.
