@@ -1,10 +1,10 @@
 using Google.Protobuf.WellKnownTypes;
 using Newtonsoft.Json.Linq;
-using Opentelemetry.Proto.Collector.Trace.V1;
+using OpenTelemetry.Proto.Collector.Trace.V1;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using Opentelemetry.Proto.Trace.V1;
+using OpenTelemetry.Proto.Trace.V1;
 
 namespace XRayExporter.Test
 {
@@ -31,8 +31,8 @@ namespace XRayExporter.Test
 
             // collect all spans
             var spans = otlp.ResourceSpans
-                .SelectMany(rs => rs.InstrumentationLibrarySpans)
-                .SelectMany(lib => lib.Spans)
+                .SelectMany(rs => rs.ScopeSpans)
+                .SelectMany(ss => ss.Spans)
                 .ToList();
 
             Assert.That(spans.Count, Is.GreaterThanOrEqualTo(5));
@@ -56,8 +56,8 @@ namespace XRayExporter.Test
             // Resource-level attributes should include cloud.provider = aws
             Assert.That(otlp.ResourceSpans.Any(rs => rs.Resource != null && rs.Resource.Attributes.Any(a => a.Key == "cloud.provider" && a.Value.StringValue == "aws")), Is.True, "Expected resource with cloud.provider=aws");
 
-            // Instrumentation library name should include X-Ray for at least one library
-            Assert.That(otlp.ResourceSpans.SelectMany(rs => rs.InstrumentationLibrarySpans).Any(lib => lib.InstrumentationLibrary != null && (lib.InstrumentationLibrary.Name?.Contains("X-Ray") == true || lib.InstrumentationLibrary.Name?.Contains("XRay") == true)), Is.True, "Expected instrumentation library name containing 'X-Ray' or 'XRay'");
+            // Instrumentation scope name should include X-Ray for at least one scope
+            Assert.That(otlp.ResourceSpans.SelectMany(rs => rs.ScopeSpans).Any(ss => ss.Scope != null && (ss.Scope.Name?.Contains("X-Ray") == true || ss.Scope.Name?.Contains("XRay") == true)), Is.True, "Expected instrumentation scope name containing 'X-Ray' or 'XRay'");
         }
 
     }

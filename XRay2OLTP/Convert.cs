@@ -1,10 +1,10 @@
 ﻿using Google.Protobuf;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using Opentelemetry.Proto.Collector.Trace.V1;
-using Opentelemetry.Proto.Common.V1;
-using Opentelemetry.Proto.Resource.V1;
-using Opentelemetry.Proto.Trace.V1;
+using OpenTelemetry.Proto.Collector.Trace.V1;
+using OpenTelemetry.Proto.Common.V1;
+using OpenTelemetry.Proto.Resource.V1;
+using OpenTelemetry.Proto.Trace.V1;
 using OpenTelemetry;
 using System;
 using System.Diagnostics;
@@ -257,7 +257,7 @@ namespace XRay2OTLP
         }
 
 
-        public void AddAWSToInstrumentationLibrary(InstrumentationLibrarySpans libSpan, JsonElement segment)
+        public void AddAWSToScope(ScopeSpans scopeSpan, JsonElement segment)
         {
             JsonElement aws;
             if (segment.TryGetProperty(Properties.Aws, out aws))
@@ -268,7 +268,7 @@ namespace XRay2OTLP
                     var sdk = Value(elem, AwsAttributes.XRaySDK);
                     if (BoolValue(elem, AwsAttributes.XRayAutoInstr))
                         sdk += " with auto-instrumentation";
-                    libSpan.InstrumentationLibrary = new InstrumentationLibrary()
+                    scopeSpan.Scope = new InstrumentationScope()
                     {
                         Name = sdk ?? "XRay",
                         Version = Value(elem, AwsAttributes.XRayVersion)
@@ -621,13 +621,13 @@ namespace XRay2OTLP
 
             var xraySpanId = Value(segment, Attributes.SegmentId);
 
-            var libSpan = new InstrumentationLibrarySpans();
-            AddAWSToInstrumentationLibrary(libSpan, segment);
+            var scopeSpan = new ScopeSpans();
+            AddAWSToScope(scopeSpan, segment);
 
-            resSpan?.InstrumentationLibrarySpans.Add(libSpan);
+            resSpan?.ScopeSpans.Add(scopeSpan);
 
             var span = new Span();
-            libSpan.Spans.Add(span);
+            scopeSpan.Spans.Add(span);
 
             span.TraceId = ConvertToByteString(ParseTraceId(xrayTraceId));
             span.SpanId = ConvertToByteString(ParseSpanId(xraySpanId));

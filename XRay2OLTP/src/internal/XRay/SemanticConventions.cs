@@ -6,7 +6,7 @@ namespace XRay
 {
     internal static class SemanticConventions
     {
-        public const string InstrumentationLibraryName = "XRay";
+        public const string ScopeName = "XRay";
 
         public const string ScopeXRay = "xray";
         public const string ScopeProperties = "prop";

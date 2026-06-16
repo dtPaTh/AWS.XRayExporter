@@ -1,21 +1,26 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-	<ItemGroup>
-		<PackageReference Include="Google.Protobuf" Version="3.17.2" />
-		<PackageReference Include="Google.Protobuf.Tools" Version="3.17.2" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="6.0.0" />
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
-		<PackageReference Include="System.Text.Json" Version="6.0.10" />
-	</ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.29.3" />
+    <PackageReference Include="Grpc.Tools" Version="2.67.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="6.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="System.Text.Json" Version="6.0.10" />
+  </ItemGroup>
 
-	<ItemGroup>
-		<Folder Include="messages\" />
-		<Folder Include="proto\" />
-	</ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="proto\opentelemetry\proto\common\v1\common.proto" GrpcServices="None" ProtoRoot="proto" />
+    <Protobuf Include="proto\opentelemetry\proto\resource\v1\resource.proto" GrpcServices="None" ProtoRoot="proto" />
+    <Protobuf Include="proto\opentelemetry\proto\trace\v1\trace.proto" GrpcServices="None" ProtoRoot="proto" />
+    <Protobuf Include="proto\opentelemetry\proto\collector\trace\v1\trace_service.proto" GrpcServices="None" ProtoRoot="proto" />
+  </ItemGroup>
 
 </Project>

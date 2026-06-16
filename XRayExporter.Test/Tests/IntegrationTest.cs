@@ -1,6 +1,6 @@
 using Google.Protobuf.WellKnownTypes;
 using Newtonsoft.Json.Linq;
-using Opentelemetry.Proto.Collector.Trace.V1;
+using OpenTelemetry.Proto.Collector.Trace.V1;
 using System.Diagnostics;
 using System.Net.Sockets;
 using System.Text;
