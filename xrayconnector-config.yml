@@ -12,13 +12,16 @@ stringData:
 
   # - - - AWS IAM identifiers to access X-Ray API - - - 
   # Role based access, for using temporal credentials (recommended, optional)
+  # The role is assumed via STS and refreshed automatically. Base credentials for STS come from the
+  # AWS SDK default credential chain (e.g. EKS IRSA) unless access keys are provided below.
   AWS_RoleArn: "<YOUR-ROLE-ARN>"
   # https://docs.aws.amazon.com/general/latest/gr/xray.html#xray_region
   # us-east-1, ap-southeast-2, etc.
   AWS_RegionEndpoint: "<YOUR-AWS-REGION>"
-  # Basis IAM credentials
-  AWS_IdentityKey: "<YOUR-AWS-IDENTITY-KEY>"
-  AWS_SecretKey: "<YOUR-AWS-SECRET-KEY>"
+  # Long-lived IAM access keys (testing only, NOT recommended). Leave commented out when using IRSA or role assumption:
+  # keys that are set (even placeholders) take precedence over the default credential chain.
+  # AWS_IdentityKey: "<YOUR-AWS-IDENTITY-KEY>"
+  # AWS_SecretKey: "<YOUR-AWS-SECRET-KEY>"
 
   # - - - Workflow configuration - - - 
   # Polling interval/windows for retrieving trace telemetry from X-Ray API. Default is 180 (3 min)
